@@ -1,0 +1,70 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="只狼触感工坊  ·  安装与启动" WindowStartupLocation="CenterScreen" Width="806" Height="661" MinWidth="460" MinHeight="390"
+ Background="#101417" Foreground="#F1F3F2" FontFamily="Segoe UI, Microsoft YaHei UI, Microsoft YaHei" FontSize="14" UseLayoutRounding="True">
+ <Window.Resources>
+ <Style TargetType="Button">
+   <Setter Property="Background" Value="#22292E"/><Setter Property="Foreground" Value="#EAEFEE"/>
+   <Setter Property="BorderBrush" Value="#3B4850"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="Cursor" Value="Hand"/>
+   <Setter Property="Height" Value="38"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Box" CornerRadius="7" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" Background="{TemplateBinding Background}">
+     <Grid><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/><Border x:Name="Hover" CornerRadius="7" IsHitTestVisible="False"/></Grid>
+    </Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hover" Property="Background" Value="#15FFFFFF"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Hover" Property="Background" Value="#20000000"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Box" Property="Opacity" Value=".46"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="#FCE3C3"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+ </Style>
+ </Window.Resources>
+ <Viewbox Stretch="Uniform"><Grid Width="784" Height="610" Background="#101417">
+  <Grid.RowDefinitions><RowDefinition Height="96"/><RowDefinition Height="177"/><RowDefinition Height="196"/><RowDefinition Height="54"/><RowDefinition Height="87"/></Grid.RowDefinitions>
+  <Grid Margin="28,0">
+   <Viewbox Width="46" Height="46" HorizontalAlignment="Left"><Path Fill="#F4BD80" Data="F0 M23 0 L34 15 51 22 36 29 29 46 18 31 1 24 16 17 Z M26 15 L16 24 26 32 35 23 Z M26 20 L30 23 26 27 22 24 Z"/></Viewbox>
+   <StackPanel Margin="63,0,0,0" VerticalAlignment="Center">
+    <TextBlock FontSize="23" FontWeight="SemiBold" Text="只狼  ·  触感工坊"/>
+    <TextBlock Text="DUALSENSE    /    SETUP    4.0" Foreground="#CBB18D" FontSize="11" FontWeight="SemiBold" Margin="1,4,0,0"/>
+   </StackPanel>
+   <Border Background="#193333" CornerRadius="7" HorizontalAlignment="Right" VerticalAlignment="Center" Padding="14,7">
+    <TextBlock Name="Tag" Foreground="#8DDFCC" FontSize="13" Text="Windows  ·  Steam  1.06"/>
+   </Border>
+  </Grid>
+  <Border Grid.Row="1" Background="#191F24" BorderBrush="#323C44" BorderThickness="1" CornerRadius="12" Margin="28,0,28,10" Padding="20,15">
+   <StackPanel>
+    <TextBlock Text="1    确认游戏位置" FontSize="17" FontWeight="SemiBold"/>
+    <Grid Margin="0,13,0,11">
+     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="104"/></Grid.ColumnDefinitions>
+     <TextBox Name="Game" Height="38" Background="#10161A" Foreground="#E7EDEC" VerticalContentAlignment="Center" Padding="9,0" BorderBrush="#38454D" CaretBrush="#7AD7C2" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13"/>
+     <Button Name="Browse" Grid.Column="1" Margin="9,0,0,0" Content="浏览…"/>
+    </Grid>
+    <TextBlock Text="找不到时请选 sekiro.exe。首次准备会从 GitHub 下载并校验 UXM 2.4.2（约 3.8 MB），只读取本机游戏所需的 5 个文件。生成结果留在工坊目录，原版和存档保持原样。" TextWrapping="Wrap" Foreground="#B3C2CA" FontSize="13" LineHeight="21"/>
+   </StackPanel>
+  </Border>
+  <Border Grid.Row="2" Background="#191F24" BorderBrush="#323C44" BorderThickness="1" CornerRadius="12" Margin="28,5,28,8" Padding="20,15">
+   <StackPanel>
+    <TextBlock FontSize="17" FontWeight="SemiBold" Text="2    接上手柄，选一种启动方式"/>
+    <TextBlock Margin="0,9,0,0" Text="DualSense 用 USB 数据线直连。打开 Steam，在《只狼》属性 → 控制器里禁用 Steam 输入。" Foreground="#8DDECF" FontSize="13"/>
+    <TextBlock Text="直接启动   ·   登录 Steam 后，点下方「启动游戏」。可在工坊里先试手感。" Foreground="#D7DCDE" Margin="0,8,0,0" FontSize="13"/>
+    <TextBlock Text="Steam 库启动   ·   将下方内容粘贴到属性 → 通用 → 启动选项。原有选项请先备份。" Foreground="#D7DCDE" FontSize="13" Margin="0,7,0,0"/>
+    <Grid Margin="0,12,0,0">
+     <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="135"/></Grid.ColumnDefinitions>
+     <TextBox Name="Command" IsReadOnly="True" FontSize="12" VerticalContentAlignment="Center" BorderBrush="#35424D" Background="#101519" Foreground="#BDC9D0" Padding="9,0" FontFamily="Consolas, Microsoft YaHei UI"/>
+     <Button Name="Copy" Grid.Column="1" Content="复制启动选项" BorderBrush="#5E503F" Foreground="#EAC595" Margin="10,0,0,0"/>
+    </Grid>
+   </StackPanel>
+  </Border>
+  <Grid Grid.Row="3" Margin="30,0,30,0">
+   <TextBlock Name="Status" TextWrapping="Wrap" LineHeight="19" FontSize="13" VerticalAlignment="Center" Foreground="#91DCCB" Text="已就绪"/>
+   <ProgressBar Name="Busy" Visibility="Collapsed" Height="3" IsIndeterminate="True" VerticalAlignment="Bottom" Background="#213537" Foreground="#76D5C0"/>
+  </Grid>
+  <Grid Grid.Row="4" Margin="28,0,28,15">
+   <StackPanel VerticalAlignment="Center" Orientation="Horizontal">
+    <Button Name="Editor" Content="打开触感工坊" Width="144" Height="43"/>
+    <Button Name="Offline" Content="选择离线工具包" Width="141" Height="43" Margin="10,0,0,0" ToolTip="手动选择官方下载的 UXM.Selective.Unpack.2.4.2.0.zip"/>
+   </StackPanel>
+   <Button Name="Go" HorizontalAlignment="Right" Content="准备游戏文件" FontSize="15" Width="202" Height="45" BorderBrush="#9BECD8" Background="#82E0CA" Foreground="#0C2D2A"/>
+  </Grid>
+ </Grid></Viewbox>
+</Window>

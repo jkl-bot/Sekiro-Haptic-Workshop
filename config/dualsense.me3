@@ -1,0 +1,11 @@
+profileVersion = "v1"
+
+[[supports]]
+game = "sekiro"
+
+[[package]]
+id = "sekiro-dualsense"
+path = "dualsense"
+
+[[natives]]
+path = "SekiroPS5.dll"

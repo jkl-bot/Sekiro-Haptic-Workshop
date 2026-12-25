@@ -1,0 +1,343 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="只狼  ·  DualSense 触感工坊" Width="1090" Height="826" MinWidth="560" MinHeight="420"
+ WindowStartupLocation="CenterScreen" Background="#101316" Foreground="#F5F2EB"
+ FontFamily="Segoe UI, Microsoft YaHei UI, Microsoft YaHei" FontSize="14" SnapsToDevicePixels="True"
+ UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal" TextOptions.TextRenderingMode="ClearType">
+ <Window.Resources>
+  <SolidColorBrush x:Key="Muted" Color="#A0A9AF"/>
+  <SolidColorBrush x:Key="Gold" Color="#F3B879"/>
+  <SolidColorBrush x:Key="Mint" Color="#71D6C3"/>
+  <Style TargetType="Button" x:Key="Flat">
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Background" Value="#22262B"/><Setter Property="Foreground" Value="#EBEEED"/>
+   <Setter Property="BorderBrush" Value="#394049"/><Setter Property="BorderThickness" Value="1"/>
+   <Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Template">
+    <Setter.Value>
+     <ControlTemplate TargetType="Button">
+      <Border x:Name="Outer" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
+        CornerRadius="8" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+       <Grid><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" RecognizesAccessKey="True"/>
+        <Border x:Name="Highlight" CornerRadius="7" Background="Transparent" IsHitTestVisible="False"/>
+       </Grid>
+      </Border>
+      <ControlTemplate.Triggers>
+       <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Highlight" Property="Background" Value="#14FFFFFF"/></Trigger>
+       <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Outer" Property="BorderBrush" Value="#FFF3DC"/></Trigger>
+       <Trigger Property="IsPressed" Value="True"><Setter TargetName="Highlight" Property="Background" Value="#25CD9B67"/></Trigger>
+       <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Outer" Property="Opacity" Value="0.48"/></Trigger>
+      </ControlTemplate.Triggers>
+     </ControlTemplate>
+    </Setter.Value>
+   </Setter>
+  </Style>
+  <Style TargetType="Slider">
+    <Setter Property="IsMoveToPointEnabled" Value="True"/><Setter Property="IsSnapToTickEnabled" Value="True"/>
+    <Setter Property="Height" Value="28"/><Setter Property="Cursor" Value="Hand"/>
+    <Setter Property="Template">
+     <Setter.Value><ControlTemplate TargetType="Slider">
+       <Grid Background="Transparent">
+       <Track Name="PART_Track" VerticalAlignment="Center" Height="20" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{Binding Value,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
+        <Track.DecreaseRepeatButton>
+         <RepeatButton Command="Slider.DecreaseLarge"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton">
+          <Border Background="Transparent"><Border CornerRadius="2" Height="4" Background="#E6B27D"/></Border>
+         </ControlTemplate></RepeatButton.Template></RepeatButton>
+        </Track.DecreaseRepeatButton>
+        <Track.Thumb>
+         <Thumb Width="17" Height="20" Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb">
+           <Grid Background="Transparent"><Ellipse Width="15" Height="15" Fill="#FFE1B9" Stroke="#E2A76F" StrokeThickness="1"/></Grid>
+         </ControlTemplate></Thumb.Template></Thumb>
+        </Track.Thumb>
+        <Track.IncreaseRepeatButton>
+         <RepeatButton Command="Slider.IncreaseLarge"><RepeatButton.Template><ControlTemplate TargetType="RepeatButton">
+          <Border Background="Transparent"><Border CornerRadius="2" Height="4" Background="#40474F"/></Border>
+         </ControlTemplate></RepeatButton.Template></RepeatButton>
+        </Track.IncreaseRepeatButton>
+       </Track>
+       </Grid>
+     </ControlTemplate></Setter.Value>
+    </Setter>
+  </Style>
+ </Window.Resources>
+
+ <Viewbox Stretch="Uniform" StretchDirection="Both">
+ <Grid Width="1160" Height="842" Background="#101417">
+  <Grid.RowDefinitions><RowDefinition Height="78"/><RowDefinition Height="64"/><RowDefinition Height="568"/><RowDefinition Height="91"/><RowDefinition Height="41"/></Grid.RowDefinitions>
+  <Border BorderBrush="#293137" BorderThickness="0,0,0,1" Background="#151A1E">
+   <Grid Margin="26,0">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Viewbox Width="42" Height="42">
+      <Path Fill="{StaticResource Gold}" Data="F0 M23 0 L34 15 51 22 36 29 29 46 18 31 1 24 16 17 Z M26 15 L16 24 26 32 35 23 Z M26 20 L30 23 26 27 22 24 Z"/>
+     </Viewbox>
+     <StackPanel Margin="14,0,0,0">
+      <TextBlock FontSize="21" FontWeight="SemiBold" Text="只狼  ·  触感工坊"/>
+      <TextBlock FontSize="11" FontWeight="SemiBold" Foreground="#B5A48E" Text="DUALSENSE    /    EDITOR    4.0"/>
+     </StackPanel>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+     <Border Background="#1C3433" BorderBrush="#2A5550" BorderThickness="1" CornerRadius="6" Padding="10,5">
+       <TextBlock Name="Direct" Text="手柄直测" Foreground="#81DECB" FontSize="13" FontWeight="SemiBold"/>
+     </Border>
+     <TextBlock Name="Instructions" VerticalAlignment="Center" Margin="13,0,0,0" Foreground="#DEE3E6" FontSize="14" Text="按手柄键体验，点列表调参数"/>
+    </StackPanel>
+    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+      <Ellipse Name="LinkDot" Width="8" Height="8" Fill="#83929D"/>
+      <TextBlock Name="Link" Margin="9,0,17,0" MaxWidth="245" TextTrimming="CharacterEllipsis" Text="正在查找手柄" VerticalAlignment="Center" FontSize="13" Foreground="#C7D4D3"/>
+      <Button Name="Map" Style="{StaticResource Flat}" Height="35" Width="96"><TextBlock Name="MapText" Text="游戏键位" FontSize="13"/></Button>
+    </StackPanel>
+   </Grid>
+  </Border>
+  <Grid Grid.Row="1" Margin="26,9,26,4">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <TextBlock Text="配置" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#ABBBC3" Margin="0,0,13,0"/>
+     <Button Name="Profiles" Style="{StaticResource Flat}" Background="#1A292B" BorderBrush="#396461" Width="201" Height="36" ToolTip="切换要编辑的配置，保留每套独立草稿">
+      <Grid Width="175"><TextBlock Name="ProfileTitle" VerticalAlignment="Center" Width="153" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis" Foreground="#91E8D4" FontWeight="SemiBold"/>
+       <Path Data="M0 0 L5 5 L10 0" Stroke="#83DBC9" StrokeThickness="1.7" HorizontalAlignment="Right" VerticalAlignment="Center"/></Grid>
+     </Button>
+     <Button Name="CopyProfile" Margin="9,0,0,0" Style="{StaticResource Flat}" Content="另存为" Height="36" Width="75" FontSize="13"/>
+     <Button Name="RenameProfile" Margin="7,0,0,0" Style="{StaticResource Flat}" Content="改名" Height="36" Width="61" FontSize="13"/>
+     <Button Name="RevertProfile" Margin="7,0,0,0" Style="{StaticResource Flat}" Content="撤销修改" Height="36" Width="87" FontSize="13" ToolTip="放弃当前草稿，恢复这套配置上一次保存的数值"/>
+     <Border Height="20" Width="1" Margin="15,0" Background="#354047"/>
+     <Button Name="ImportProfile" Style="{StaticResource Flat}" Content="导入" Height="36" Width="61" FontSize="13" ToolTip="将工坊导出的配置保存为新的一套"/>
+     <Button Name="ShareProfile" Margin="7,0,0,0" Style="{StaticResource Flat}" Content="导出分享" Height="36" Width="86" FontSize="13" BorderBrush="#574638" Foreground="#F0C996" ToolTip="导出配置文件，或为首次安装的朋友打包完整工具"/>
+    </StackPanel>
+    <StackPanel HorizontalAlignment="Right" Orientation="Horizontal" VerticalAlignment="Center">
+      <TextBlock Name="ActiveProfile" MaxWidth="224" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Foreground="#A2B5BF" FontSize="13" Margin="0,0,16,0"/>
+      <Button Name="CommitProfile" Style="{StaticResource Flat}" Height="40" Width="147" Background="#82E0CA" BorderBrush="#9BECD8" Foreground="#0C2D2A" FontSize="15" Content="保存并应用" ToolTip="写入当前配置并同步到游戏。快捷键 Ctrl + S"/>
+    </StackPanel>
+  </Grid>
+  <Grid Grid.Row="2" Margin="26,12,26,6">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="245"/><ColumnDefinition Width="16"/><ColumnDefinition Width="480"/><ColumnDefinition Width="16"/><ColumnDefinition Width="351"/></Grid.ColumnDefinitions>
+   <Grid Name="ActionGrid">
+      <Grid.RowDefinitions><RowDefinition Height="42"/><RowDefinition/></Grid.RowDefinitions>
+      <Grid Margin="0,0,0,7">
+       <Grid.ColumnDefinitions><ColumnDefinition Width="62"/><ColumnDefinition Width="96"/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <Button Name="TabBattle" Style="{StaticResource Flat}" Margin="0,0,3,0" Content="战斗" FontSize="13"/>
+       <Button Name="TabMotion" Grid.Column="1" Style="{StaticResource Flat}" Margin="3,0,3,0" Content="移动与忍杀" FontSize="13"/>
+       <Button Name="TabUtility" Grid.Column="2" Style="{StaticResource Flat}" Margin="3,0,0,0" Content="道具·摇杆" FontSize="13"/>
+      </Grid>
+      <UniformGrid Name="Cards" Columns="1" Rows="12" Grid.Row="1" Margin="0,-2,0,-2"/>
+      <Grid Name="ItemPane" Grid.Row="1" Visibility="Collapsed">
+       <Grid.RowDefinitions><RowDefinition Height="102"/><RowDefinition Height="112"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+       <UniformGrid Name="ItemCards" Rows="2" Columns="1" Margin="0,-2,0,0"/>
+       <Border Grid.Row="1" Margin="0,9,0,0" Background="#151F22" BorderBrush="#30403F" BorderThickness="1" CornerRadius="10" Padding="12,9">
+        <StackPanel>
+         <Grid><TextBlock Text="手柄测试" FontSize="14" FontWeight="SemiBold" Foreground="#80DFCD"/>
+         <CheckBox Name="SipTiming" Content="按游戏节奏试喝" Foreground="#F3C38E" FontSize="12" HorizontalAlignment="Right" VerticalAlignment="Center" VerticalContentAlignment="Center" Cursor="Hand" ToolTip="按 ↑ 后模拟首次举葫芦约 700 毫秒，再播放同一段水波。触控板始终立即重放。"/></Grid>
+         <TextBlock Name="SipTestText" Margin="0,6,0,0" FontSize="13" Foreground="#CAD7DC" Text="↑  立即试喝，感受水波来回散开。"/>
+         <TextBlock Margin="0,5,0,0" FontSize="13" Foreground="#CAD7DC" Text="△  切换忍具，感受两次短促卡嗒。"/>
+         <TextBlock Margin="0,5,0,0" FontSize="12" Foreground="#A1B2BA" Text="本页推摇杆只测行程，不模拟走路。"/>
+        </StackPanel>
+       </Border>
+       <Border Grid.Row="2" Margin="0,12,0,0" Background="#161D22" BorderBrush="#35424D" BorderThickness="1" CornerRadius="10" Padding="13,13">
+        <StackPanel>
+         <Grid><TextBlock Text="摇杆内死区" FontSize="16" FontWeight="SemiBold" Foreground="#EEF4F4" VerticalAlignment="Center"/>
+          <Button Name="ResetSticks" Style="{StaticResource Flat}" Content="恢复 1%" HorizontalAlignment="Right" FontSize="12" Width="72" Height="27"/></Grid>
+         <TextBlock Foreground="#9DAEBA" FontSize="12" Margin="0,7,0,0" Text="轻推摇杆，比较原始行程和游戏输入。"/>
+         <Grid Margin="0,15,0,0">
+          <TextBlock FontSize="13" Foreground="#8CE4D5" Text="左摇杆    ·    移动"/>
+          <TextBlock Name="DeadLLabel" HorizontalAlignment="Right" FontSize="15" Foreground="#E8F0F5" FontWeight="SemiBold" Text="1%"/>
+         </Grid>
+         <Slider Name="DeadL" Margin="0,2,0,0" Minimum="0" Maximum="25" SmallChange="1" LargeChange="1" TickFrequency="1" Value="1"/>
+         <TextBlock Name="TravelL" FontSize="12.5" Foreground="#B3C5CE" Text="原始  —    →    游戏  —"/>
+         <Grid Margin="0,15,0,0">
+          <TextBlock FontSize="13" Foreground="#F4C28D" Text="右摇杆    ·    视角"/>
+          <TextBlock Name="DeadRLabel" HorizontalAlignment="Right" FontSize="15" Foreground="#E8F0F5" FontWeight="SemiBold" Text="1%"/>
+         </Grid>
+         <Slider Name="DeadR" Margin="0,2,0,0" Minimum="0" Maximum="25" SmallChange="1" LargeChange="1" TickFrequency="1" Value="1"/>
+         <TextBlock Name="TravelR" FontSize="12.5" Foreground="#B3C5CE" Text="原始  —    →    游戏  —"/>
+         <Border Background="#0F171A" Padding="7,5" CornerRadius="6" Margin="0,8,0,0">
+          <TextBlock FontSize="12" Foreground="#90D9C9" TextWrapping="Wrap" LineHeight="18" Text="仅本游戏生效，漂移时调高对应侧。"/>
+         </Border>
+        </StackPanel>
+       </Border>
+      </Grid>
+      <Grid Name="MotionPane" Grid.Row="1" Visibility="Collapsed">
+       <Grid.RowDefinitions><RowDefinition Height="348"/><RowDefinition/></Grid.RowDefinitions>
+       <UniformGrid Name="MotionCards" Columns="1" Rows="8" Margin="0,-2,0,0"/>
+       <Border Grid.Row="1" Margin="0,8,0,0" BorderBrush="#30403F" BorderThickness="1" Background="#151F22" Padding="12,10" CornerRadius="10">
+        <StackPanel>
+         <TextBlock Text="双手握持测试" FontSize="14" FontWeight="SemiBold" Foreground="#80DFCD"/>
+         <TextBlock Margin="0,6,0,0" TextWrapping="Wrap" LineHeight="19" FontSize="12.5" Foreground="#C2CFD3" Text="左杆从轻推到推满，试走、跑、冲刺。右杆下蹲、横移、上攀，创建键抓稳。"/>
+         <TextBlock Margin="0,5,0,0" TextWrapping="Wrap" LineHeight="19" FontSize="12.5" Foreground="#F1BD8A" Text="本页按 × 起跳，松手落地。长按更重。按 R3 连试刺入、拔刀。"/>
+        </StackPanel>
+       </Border>
+      </Grid>
+   </Grid>
+   <Border Name="EditShell" Grid.Column="2" Background="#191F24" BorderBrush="#303B42" BorderThickness="1" CornerRadius="14">
+    <Grid Margin="20,13,20,12">
+     <Grid.RowDefinitions><RowDefinition Height="43"/><RowDefinition Height="42"/><RowDefinition Height="19"/><RowDefinition Height="245"/><RowDefinition Height="34"/><RowDefinition Height="81"/><RowDefinition/></Grid.RowDefinitions>
+     <Grid>
+      <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Orientation="Horizontal">
+        <TextBlock Name="Selected" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center" Text="手里剑出手"/>
+        <Border Margin="12,2,0,0" Background="#3B2F24" CornerRadius="5" Padding="8,2" VerticalAlignment="Center">
+         <TextBlock Name="Badge" Foreground="#F6C389" FontSize="13" FontWeight="Bold"/>
+        </Border>
+      </StackPanel>
+      <Button Name="Undo" HorizontalAlignment="Right" Width="89" Height="31" Style="{StaticResource Flat}" FontSize="12" Foreground="#C8D1D6" Content="重置此动作"/>
+     </Grid>
+     <Grid Name="Variations" Grid.Row="1" Margin="0,5,0,4">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="74"/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition/><ColumnDefinition Name="Style4" Width="0"/></Grid.ColumnDefinitions>
+        <TextBlock Name="FeelName" Text="轨迹" VerticalAlignment="Center" Foreground="#B3BDC3" FontSize="13"/>
+        <Button Grid.Column="1" Name="Feel0" Margin="0,0,3,0" Style="{StaticResource Flat}" FontSize="13"/>
+        <Button Grid.Column="2" Name="Feel1" Margin="3,0,3,0" Style="{StaticResource Flat}" FontSize="13"/>
+        <Button Grid.Column="3" Name="Feel2" Margin="3,0,0,0" Style="{StaticResource Flat}" FontSize="13"/>
+        <Button Grid.Column="4" Name="Feel3" Margin="6,0,0,0" Style="{StaticResource Flat}" FontSize="13"/>
+     </Grid>
+     <TextBlock Name="FixedTitle" Grid.Row="1" VerticalAlignment="Center" Foreground="{StaticResource Mint}" FontSize="13"/>
+     <Border Grid.Row="2" Height="1" VerticalAlignment="Center" Background="#2D353D"/>
+     <UniformGrid Name="Params" Grid.Row="3" Columns="1" Rows="6"/>
+     <Border Grid.Row="4" Margin="0,6,0,0" BorderThickness="0,1,0,0" BorderBrush="#2D353D">
+       <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom">
+         <TextBlock Name="TriggerTitle" Text="自适应扳机" Foreground="#EFC48F" FontSize="13.5" FontWeight="SemiBold"/>
+         <TextBlock Name="TriggerMode" Margin="12,1,0,0" Foreground="#9EAFB9" FontSize="12"/>
+       </StackPanel>
+     </Border>
+     <UniformGrid Name="Gates" Grid.Row="5" Margin="0,3,0,0" Columns="1" Rows="2"/>
+     <TextBlock Name="NoGates" Grid.Row="5" VerticalAlignment="Center" FontSize="13" TextWrapping="Wrap" Foreground="#ABB8C1"/>
+     <Border Grid.Row="6" Margin="0,8,0,0" Padding="11,5" CornerRadius="6" Background="#12171B">
+       <TextBlock Name="Hint" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="12.5" LineHeight="18" Foreground="#B6C1C9"/>
+     </Border>
+    </Grid>
+   </Border>
+   <Border Name="KeyPane" Visibility="Collapsed" Grid.Column="0" Grid.ColumnSpan="3" CornerRadius="14" Background="#191F24" BorderBrush="#303B42" BorderThickness="1">
+    <Grid Margin="19,13">
+     <Grid.RowDefinitions><RowDefinition Height="42"/><RowDefinition/><RowDefinition Height="52"/></Grid.RowDefinitions>
+     <TextBlock FontSize="17" FontWeight="SemiBold" Text="PlayStation · 游戏默认键位"/>
+     <TextBlock Margin="0,4,0,0" HorizontalAlignment="Right" FontSize="13" Foreground="{StaticResource Mint}" Text="此页仅检测按键，已暂停触感测试"/>
+     <UniformGrid Name="KeyList" Grid.Row="1" Columns="2" Rows="8" Margin="-4,-4,-4,-4"/>
+     <TextBlock Grid.Row="2" VerticalAlignment="Center" Text="游戏菜单用 × 确认，○ 返回。若在游戏内改过按键，以游戏中的设置为准。" FontSize="13" Foreground="{StaticResource Muted}"/>
+    </Grid>
+   </Border>
+   <Border Grid.Column="4" Background="#191F24" CornerRadius="14" BorderBrush="#303B42" BorderThickness="1">
+    <Grid Margin="16,12">
+     <Grid.RowDefinitions><RowDefinition Height="39"/><RowDefinition Height="149"/><RowDefinition Height="35"/><RowDefinition Height="55"/><RowDefinition Height="145"/><RowDefinition/></Grid.RowDefinitions>
+     <Grid>
+       <TextBlock Text="实时反馈" VerticalAlignment="Center" FontSize="16" FontWeight="SemiBold"/>
+       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+        <Ellipse Name="PulseDot" Width="6" Height="6" Fill="#71D6C3"/>
+        <TextBlock Name="State" Margin="7,0,0,0" FontSize="12.5" MaxWidth="198" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Foreground="#C6D2D5"/>
+       </StackPanel>
+     </Grid>
+     <Grid Name="PadArt" Grid.Row="1" ClipToBounds="True"/>
+     <Grid Grid.Row="2" Margin="1,0">
+      <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="18"/><ColumnDefinition/></Grid.ColumnDefinitions>
+      <Grid>
+       <TextBlock Text="L2" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold"/>
+       <Border Margin="23,0,40,0" Height="5" Background="#353C43" CornerRadius="3"/>
+       <Border Name="LBar" HorizontalAlignment="Left" Margin="23,0,0,0" Width="0" Height="5" Background="{StaticResource Mint}" CornerRadius="3"/>
+       <TextBlock Name="LeftPct" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource Mint}" FontSize="12"/>
+      </Grid>
+      <Grid Grid.Column="2">
+       <TextBlock Text="R2" VerticalAlignment="Center" FontSize="13" FontWeight="SemiBold"/>
+       <Border Margin="23,0,40,0" Height="5" Background="#353C43" CornerRadius="3"/>
+       <Border Name="RBar" HorizontalAlignment="Left" Margin="23,0,0,0" Width="0" Height="5" Background="{StaticResource Gold}" CornerRadius="3"/>
+       <TextBlock Name="RightPct" HorizontalAlignment="Right" VerticalAlignment="Center" Foreground="{StaticResource Gold}" FontSize="12"/>
+      </Grid>
+     </Grid>
+     <Grid Grid.Row="3" Margin="0,4,0,0">
+      <TextBlock FontSize="15" VerticalAlignment="Center" FontWeight="SemiBold" Text="力度曲线"/>
+      <TextBlock Name="Duration" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#CCD6DB" FontSize="13.5"/>
+     </Grid>
+     <Border Name="PlotShell" Grid.Row="4" Background="#101519" CornerRadius="9">
+      <Grid Margin="11,9">
+       <Grid.RowDefinitions><RowDefinition Height="23"/><RowDefinition/></Grid.RowDefinitions>
+       <StackPanel Orientation="Horizontal">
+        <Ellipse Width="6" Height="6" Fill="{StaticResource Mint}"/><TextBlock Text="左握把" Margin="6,0,14,0" FontSize="12" VerticalAlignment="Center" Foreground="#C3CCCF"/>
+        <Ellipse Width="6" Height="6" Fill="{StaticResource Gold}"/><TextBlock Text="右握把" Margin="6,0,14,0" FontSize="12" VerticalAlignment="Center" Foreground="#C3CCCF"/>
+        <TextBlock Name="Point" Foreground="#9BA8B3" FontSize="11.5" VerticalAlignment="Center"/>
+       </StackPanel>
+       <Grid Name="Curve" Grid.Row="1"/>
+      </Grid>
+     </Border>
+     <StackPanel Name="Guide" Grid.Row="5" VerticalAlignment="Center">
+       <TextBlock Name="Last" Text="按任意测试键开始" FontSize="13.5" Foreground="#83E3CF" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+       <TextBlock Name="Shortcut" Text="按触控板可重放当前动作。" FontSize="12.5" TextWrapping="Wrap" Margin="0,9,0,0" Foreground="#ABB6BF"/>
+     </StackPanel>
+     <Grid Name="TipPanel" Grid.Row="5" Margin="0,4,0,0" Visibility="Collapsed">
+      <Grid.RowDefinitions><RowDefinition Height="29"/><RowDefinition/><RowDefinition/></Grid.RowDefinitions>
+      <TextBlock Name="TipHint" Text="掌根 → R2 指腹  ·  扣下后让手指轻贴扳机" VerticalAlignment="Center" FontSize="12" Foreground="#81DECB"/>
+      <Grid Grid.Row="1">
+       <TextBlock VerticalAlignment="Center" FontSize="12.5" Text="指尖延时"/>
+       <Slider Name="TipDelay" Margin="63,0,58,0" VerticalAlignment="Center" Minimum="12" Maximum="120" TickFrequency="1" LargeChange="5" AutomationProperties.Name="手里剑指尖延时"/>
+       <TextBlock Name="DelayText" VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="12.5" Foreground="#F8C488"/>
+      </Grid>
+      <Grid Grid.Row="2">
+       <TextBlock VerticalAlignment="Center" FontSize="12.5" Text="指尖力度"/>
+       <Slider Name="TipPower" Margin="63,0,58,0" VerticalAlignment="Center" Minimum="0" Maximum="6" TickFrequency="1" LargeChange="1" AutomationProperties.Name="手里剑指尖力度"/>
+       <TextBlock Name="TipText" VerticalAlignment="Center" HorizontalAlignment="Right" FontSize="12.5" Foreground="#F8C488"/>
+      </Grid>
+     </Grid>
+     <Grid Name="StickRow" Grid.Row="3" Grid.RowSpan="3" Margin="0,7,0,2" Visibility="Collapsed">
+       <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="9"/><ColumnDefinition/></Grid.ColumnDefinitions>
+       <Border Background="#111519" CornerRadius="8">
+        <Grid Margin="14,9">
+         <TextBlock Text="左摇杆" FontSize="13" Foreground="#BBC5CB"/>
+         <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Width="78" Height="78">
+          <Ellipse Stroke="#48625F" Fill="#162426"/>
+          <Path Stroke="#314947" Data="M39,0 L39,78 M0,39 L78,39"/>
+          <Ellipse Fill="{StaticResource Mint}" Width="9" Height="9"><Ellipse.RenderTransform><TranslateTransform x:Name="StickL"/></Ellipse.RenderTransform></Ellipse>
+         </Grid>
+         <TextBlock Name="XYL" Text="X 0%     Y 0%" FontSize="12" FontFamily="Segoe UI" HorizontalAlignment="Center" VerticalAlignment="Bottom" Foreground="{StaticResource Mint}"/>
+        </Grid>
+       </Border>
+       <Border Background="#111519" CornerRadius="8" Grid.Column="2">
+        <Grid Margin="14,9">
+         <TextBlock Text="右摇杆" FontSize="13" Foreground="#BBC5CB"/>
+         <Grid VerticalAlignment="Center" HorizontalAlignment="Center" Width="78" Height="78">
+          <Ellipse Stroke="#725539" Fill="#261F1A"/>
+          <Path Stroke="#58412F" Data="M39,0 L39,78 M0,39 L78,39"/>
+          <Ellipse Fill="{StaticResource Gold}" Width="9" Height="9"><Ellipse.RenderTransform><TranslateTransform x:Name="StickR"/></Ellipse.RenderTransform></Ellipse>
+         </Grid>
+         <TextBlock Name="XYR" Text="X 0%     Y 0%" FontSize="12" FontFamily="Segoe UI" HorizontalAlignment="Center" VerticalAlignment="Bottom" Foreground="{StaticResource Gold}"/>
+        </Grid>
+       </Border>
+      </Grid>
+     </Grid>
+    </Border>
+  </Grid>
+  <Border Grid.Row="3" Margin="26,8,26,0" Background="#1A1F24" CornerRadius="12" BorderBrush="#30363D" BorderThickness="1">
+   <Grid Margin="23,11">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="317"/><ColumnDefinition Width="38"/><ColumnDefinition Width="317"/><ColumnDefinition Width="28"/><ColumnDefinition Width="122"/><ColumnDefinition Width="26"/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <Grid>
+     <TextBlock Margin="0,5,0,0" FontWeight="SemiBold" Text="全局握把力度"/>
+     <TextBlock Name="BodyValue" Margin="0,4,0,0" Foreground="{StaticResource Gold}" HorizontalAlignment="Right" FontSize="15" FontWeight="SemiBold"/>
+     <Slider Name="Body" VerticalAlignment="Bottom" Margin="0,0,0,4" Maximum="100" Minimum="0" TickFrequency="1" LargeChange="10" AutomationProperties.Name="握把震动强度"/>
+    </Grid>
+    <Grid Grid.Column="2">
+     <TextBlock Margin="0,5,0,0" FontWeight="SemiBold" Text="全局扳机阻力"/>
+     <TextBlock Name="ForceValue" Margin="0,4,0,0" Foreground="{StaticResource Gold}" HorizontalAlignment="Right" FontSize="15" FontWeight="SemiBold"/>
+     <Slider Name="Force" VerticalAlignment="Bottom" Margin="0,0,0,4" Maximum="8" Minimum="0" TickFrequency="1" LargeChange="1" AutomationProperties.Name="扳机阻力级别"/>
+    </Grid>
+    <Button Grid.Column="4" Name="Reset" Style="{StaticResource Flat}" Height="40" Background="Transparent" BorderBrush="#3B424C" Content="重置全局"/>
+    <Button Grid.Column="6" Name="Stop" Style="{StaticResource Flat}" Height="42" Background="#352526" BorderBrush="#64403C" Foreground="#FFB5A4">
+     <StackPanel Orientation="Horizontal"><Rectangle Fill="#FFA68E" Width="9" Height="9" Margin="0,0,9,0"/><TextBlock Text="停止并复位"/><TextBlock Text="Esc" Foreground="#CC9287" FontSize="12" Margin="10,2,0,0"/></StackPanel>
+    </Button>
+   </Grid>
+  </Border>
+  <Grid Grid.Row="4" Margin="28,0,28,0">
+    <TextBlock Name="Footer" MaxWidth="595" HorizontalAlignment="Left" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" Foreground="#99A5AD" FontSize="12.5" Text="测试快捷键只在工坊前台生效。按 OPTIONS 或 Esc 停止，切出窗口自动复位。"/>
+    <TextBlock Name="Saved" MaxWidth="485" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" HorizontalAlignment="Right" Foreground="#99A5AD" FontSize="12.5" Text="点击保存并应用，同步到游戏"/>
+  </Grid>
+  <Grid Name="Overlay" Grid.RowSpan="5" Visibility="Collapsed">
+    <Border Name="Shade" Background="#AA080D10"/>
+    <Border Width="444" Padding="23" Background="#191F24" BorderBrush="#3B4A50" BorderThickness="1" CornerRadius="14" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <StackPanel>
+       <Grid>
+        <TextBlock Name="OverlayTitle" FontSize="18" VerticalAlignment="Center" FontWeight="SemiBold"/>
+        <Button Name="Dismiss" Style="{StaticResource Flat}" HorizontalAlignment="Right" Content="关闭" Width="58" Height="30" FontSize="12"/>
+       </Grid>
+       <TextBlock Name="OverlayNote" Foreground="#B5C6CF" TextWrapping="Wrap" Margin="0,13,0,14" FontSize="13" LineHeight="21"/>
+       <ScrollViewer Name="Scroller" MaxHeight="398" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><StackPanel Name="Choices"/></ScrollViewer>
+       <Grid Name="EnterName">
+         <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="95"/></Grid.ColumnDefinitions>
+         <TextBox Name="NewName" MaxLength="18" VerticalContentAlignment="Center" Height="38" Background="#0F171A" BorderBrush="#497470" Foreground="#E7F3F0" CaretBrush="#8ADCC6" Padding="9,0"/>
+         <Button Name="DoName" Style="{StaticResource Flat}" Grid.Column="1" Margin="9,0,0,0" Background="#77DAC6" BorderBrush="#8AE4CE" Foreground="#12312F" Content="保存"/>
+       </Grid>
+       <TextBlock Name="OverlayError" Visibility="Collapsed" TextWrapping="Wrap" Foreground="#FFB396" FontSize="13" Margin="0,12,0,0"/>
+      </StackPanel>
+    </Border>
+  </Grid>
+ </Grid>
+ </Viewbox>
+</Window>
